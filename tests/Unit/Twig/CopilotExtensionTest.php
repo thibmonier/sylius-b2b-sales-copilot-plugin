@@ -26,7 +26,7 @@ final class CopilotExtensionTest extends TestCase
     {
         $extension = new CopilotExtension($this->channelContext('FASHION_WEB'), []);
 
-        $names = array_map(static fn ($function): string => $function->getName(), $extension->getFunctions());
+        $names = array_map(static fn (\Twig\TwigFunction $function): string => $function->getName(), $extension->getFunctions());
 
         self::assertSame(['is_copilot_enabled'], $names);
     }

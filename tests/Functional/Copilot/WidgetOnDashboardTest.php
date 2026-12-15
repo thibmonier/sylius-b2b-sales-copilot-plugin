@@ -15,7 +15,7 @@ final class WidgetOnDashboardTest extends WebTestCase
 
     public function testWidgetAppearsOnDashboardForAuthenticatedUser(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         $crawler = $client->request('GET', '/en_US/account/dashboard');
@@ -26,7 +26,7 @@ final class WidgetOnDashboardTest extends WebTestCase
 
     public function testChatEndpointUrlContainsLocalePrefix(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         $crawler = $client->request('GET', '/en_US/account/dashboard');
@@ -43,7 +43,7 @@ final class WidgetOnDashboardTest extends WebTestCase
 
     public function testWidgetContainsNoRawTranslationKeys(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         $crawler = $client->request('GET', '/en_US/account/dashboard');

@@ -12,7 +12,7 @@ final class ReorderScenarioTest extends WebTestCase
 
     public function testReorderLastMonthScenarioReturnsRecordedResponseInFrench(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->enableLocaleOnDefaultChannel('fr_FR');
         $this->logInNewShopUser($client);
 
@@ -42,7 +42,7 @@ final class ReorderScenarioTest extends WebTestCase
 
     public function testReorderLastMonthScenarioReturnsRecordedResponseInEnglish(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         // Test scénario: "reorder like last month" (EN)
@@ -67,7 +67,7 @@ final class ReorderScenarioTest extends WebTestCase
 
     public function testReorderWithSubstitutionScenarioReturnsPartialResultInFrench(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->enableLocaleOnDefaultChannel('fr_FR');
         $this->logInNewShopUser($client);
 
@@ -95,7 +95,7 @@ final class ReorderScenarioTest extends WebTestCase
 
     public function testReorderWithSubstitutionScenarioReturnsPartialResultInEnglish(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         // Test scénario: "reorder with substitution" (EN)

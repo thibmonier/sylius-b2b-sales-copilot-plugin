@@ -62,15 +62,13 @@ final class CopilotAuditLoggerTest extends TestCase
             ->method('info')
             ->with(
                 'Copilot tool executed',
-                self::callback(function (array $context) {
-                    return $context['member_id'] === 'member-789'
-                        && $context['tool_name'] === 'reorder'
-                        && $context['tool_args'] === [
-                            'order_number' => '000042',
-                            'substitutions' => true,
-                            'items' => ['item1', 'item2'],
-                        ];
-                }),
+                self::callback(fn(array $context): bool => $context['member_id'] === 'member-789'
+                    && $context['tool_name'] === 'reorder'
+                    && $context['tool_args'] === [
+                        'order_number' => '000042',
+                        'substitutions' => true,
+                        'items' => ['item1', 'item2'],
+                    ]),
             );
 
         $auditLogger = new CopilotAuditLogger($logger);

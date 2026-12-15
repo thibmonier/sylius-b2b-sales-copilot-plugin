@@ -22,7 +22,7 @@ final class CopilotExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('is_copilot_enabled', [$this, 'isCopilotEnabled']),
+            new TwigFunction('is_copilot_enabled', $this->isCopilotEnabled(...)),
         ];
     }
 

@@ -12,7 +12,7 @@ final class RecognizedRequestTest extends WebTestCase
 
     public function testRecognizedRequestReturnsRecordedResponseInLessThanOneSecond(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         // Test scénario: demande "état de mon panier" enregistrée dans cassettes.jsonl

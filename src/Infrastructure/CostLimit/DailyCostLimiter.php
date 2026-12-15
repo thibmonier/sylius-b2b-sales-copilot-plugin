@@ -17,7 +17,7 @@ final class DailyCostLimiter
     public function isAllowed(): bool
     {
         $key = $this->cacheKey();
-        $current = $this->cache->get($key, static fn () => 0);
+        $current = $this->cache->get($key, static fn (): int => 0);
 
         return $current < $this->dailyLimitCents;
     }
@@ -27,10 +27,10 @@ final class DailyCostLimiter
         $key = $this->cacheKey();
 
         /** @var int $current */
-        $current = $this->cache->get($key, static fn () => 0);
+        $current = $this->cache->get($key, static fn (): int => 0);
 
         $this->cache->delete($key);
-        $this->cache->get($key, static fn () => $current + $cents);
+        $this->cache->get($key, static fn (): int => $current + $cents);
     }
 
     private function cacheKey(): string
