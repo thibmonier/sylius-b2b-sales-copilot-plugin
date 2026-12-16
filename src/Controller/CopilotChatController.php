@@ -33,7 +33,7 @@ final class CopilotChatController
             return new JsonResponse(['error' => 'Unauthorized'], Response::HTTP_UNAUTHORIZED);
         }
 
-        if ($customer === null) {
+        if (!$customer instanceof \Sylius\Component\Customer\Model\CustomerInterface) {
             return new JsonResponse(['error' => 'Unauthorized'], Response::HTTP_UNAUTHORIZED);
         }
 
@@ -64,7 +64,7 @@ final class CopilotChatController
         return new JsonResponse([
             'message' => $response->message,
             'tools' => array_map(
-                static fn ($tool) => [
+                static fn (\Tmonier\SyliusB2bSalesCopilotPlugin\Model\ToolCall $tool): array => [
                     'name' => $tool->name,
                     'args' => $tool->args,
                     'result' => $tool->result,

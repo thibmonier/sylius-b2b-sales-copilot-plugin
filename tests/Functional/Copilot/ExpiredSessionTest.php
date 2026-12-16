@@ -12,7 +12,7 @@ final class ExpiredSessionTest extends WebTestCase
 
     public function testUnauthenticatedRequestRedirectsOrForbidden(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
 
         // Try to send a message without being authenticated
         $client->request('POST', '/en_US/api/copilot/chat', [], [], ['CONTENT_TYPE' => 'application/json'], json_encode([
@@ -35,7 +35,7 @@ final class ExpiredSessionTest extends WebTestCase
 
     public function testUnauthenticatedRequestDoesNotLeakData(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
 
         // Try to call API without being authenticated
         $client->request('POST', '/en_US/api/copilot/chat', [], [], ['CONTENT_TYPE' => 'application/json'], json_encode([
@@ -57,7 +57,7 @@ final class ExpiredSessionTest extends WebTestCase
 
     public function testInvalidJsonReturns400(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         // Send invalid JSON

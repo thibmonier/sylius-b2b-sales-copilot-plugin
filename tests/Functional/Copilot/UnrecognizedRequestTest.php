@@ -12,7 +12,7 @@ final class UnrecognizedRequestTest extends WebTestCase
 
     public function testUnrecognizedRequestReturnsFallbackMessage(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         // Demande non enregistrée dans les cassettes
@@ -34,7 +34,7 @@ final class UnrecognizedRequestTest extends WebTestCase
 
     public function testUnrecognizedRequestDoesNotMakeExternalApiCall(): void
     {
-        $client = static::createClient();
+        $client = self::createClient();
         $this->logInNewShopUser($client);
 
         // Demande non enregistrée - doit retourner le message de repli sans appel externe

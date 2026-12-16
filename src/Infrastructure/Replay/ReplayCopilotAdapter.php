@@ -142,7 +142,7 @@ final class ReplayCopilotAdapter implements CopilotModelInterface
     private function findByKeywords(string $userMessage): ?array
     {
         $userWords = $this->extractKeywords($userMessage);
-        if (empty($userWords)) {
+        if ($userWords === []) {
             return null;
         }
 
@@ -189,7 +189,7 @@ final class ReplayCopilotAdapter implements CopilotModelInterface
 
         return array_values(array_filter(
             $words,
-            fn (string $word) => !in_array($word, $stopWords, true) && mb_strlen($word) > 2,
+            fn (string $word): bool => !in_array($word, $stopWords, true) && mb_strlen($word) > 2,
         ));
     }
 
@@ -197,7 +197,7 @@ final class ReplayCopilotAdapter implements CopilotModelInterface
     {
         $isFrench = $this->detectLanguage($userMessage);
 
-        if (empty($this->cassettesList)) {
+        if ($this->cassettesList === []) {
             return $isFrench
                 ? 'Scénario non enregistré en démo. Veuillez réessayer avec une demande connue.'
                 : 'Scenario not recorded in demo. Please try again with a known request.';
@@ -211,10 +211,10 @@ final class ReplayCopilotAdapter implements CopilotModelInterface
         if ($isFrench) {
             $frenchScenarios = array_filter(
                 $scenarios,
-                fn (string $intent) => $this->detectLanguage($intent),
+                $this->detectLanguage(...),
             );
 
-            if (!empty($frenchScenarios)) {
+            if ($frenchScenarios !== []) {
                 $list = implode("\n- ", $frenchScenarios);
 
                 return "Scénario non enregistré en démo.\n\nScénarios disponibles :\n- {$list}";
@@ -222,10 +222,10 @@ final class ReplayCopilotAdapter implements CopilotModelInterface
         } else {
             $englishScenarios = array_filter(
                 $scenarios,
-                fn (string $intent) => !$this->detectLanguage($intent),
+                fn (string $intent): bool => !$this->detectLanguage($intent),
             );
 
-            if (!empty($englishScenarios)) {
+            if ($englishScenarios !== []) {
                 $list = implode("\n- ", $englishScenarios);
 
                 return "Scenario not recorded in demo.\n\nAvailable scenarios:\n- {$list}";

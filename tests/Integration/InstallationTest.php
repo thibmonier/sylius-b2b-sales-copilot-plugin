@@ -10,7 +10,7 @@ final class InstallationTest extends KernelTestCase
 {
     public function testTheBundleIsLoaded(): void
     {
-        $kernel = self::bootKernel();
+        self::bootKernel();
         $container = self::getContainer();
 
         $bundles = $container->getParameter('kernel.bundles');

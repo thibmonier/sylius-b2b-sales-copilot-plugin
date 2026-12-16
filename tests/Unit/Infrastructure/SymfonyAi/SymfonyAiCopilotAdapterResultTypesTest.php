@@ -15,7 +15,7 @@ final class SymfonyAiCopilotAdapterResultTypesTest extends TestCase
 {
     public function testToolCallsOfThePlatformAreMappedToPendingCopilotToolCalls(): void
     {
-        $platform = MockPlatformFactory::createPlatform(static fn () => new ToolCallResult([
+        $platform = MockPlatformFactory::createPlatform(static fn (): \Symfony\AI\Platform\Result\ToolCallResult => new ToolCallResult([
             new AiToolCall('call-1', 'search_products', ['query' => 'gants']),
             new AiToolCall('call-2', 'add_to_cart', ['sku' => 'G-001', 'quantity' => 3]),
         ]));
