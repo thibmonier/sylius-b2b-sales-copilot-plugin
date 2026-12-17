@@ -6,8 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-17
+
 ### Changed
-- Symfony AI: `symfony/ai-platform` `^0.14` to `^0.15`; port contract test and architecture test confining Symfony AI to `src/Infrastructure/SymfonyAi/` (US-269)
+- `symfony/rate-limiter` (`^6.4 || ^7.4 || ^8.0`) is now a runtime requirement of the plugin (it was a dev dependency only, pinned to `^7.4`); it is needed by the chat rate limiter and fixes HTTP 500 on Symfony 8
+- Symfony AI: `symfony/ai-platform` `^0.14` to `^0.15` (the adapter code is unchanged; apps with `ai.enabled: true` should move to `^0.15`); port contract test and architecture test confining Symfony AI to `src/Infrastructure/SymfonyAi/` (US-269)
+- Internal modernisation with Rector, no behaviour change
 
 ## [1.2.0] - 2026-10-31
 
